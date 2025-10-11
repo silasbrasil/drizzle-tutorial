@@ -7,7 +7,7 @@ import { faker } from '@faker-js/faker';
 export async function seed(db: NodePgDatabase) {
   await db.delete(usersTable);
 
-  for (let i = 0; i < 1000; i++) {
+  for (let i = 0; i < 10_000; i++) {
     const user: typeof usersTable.$inferInsert = {
       name: faker.person.firstName(),
       age: faker.number.int({ min: 10, max: 99 }),
